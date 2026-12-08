@@ -1,0 +1,26 @@
+export const UI_STRINGS = {
+  appName: 'CareerSetu AI',
+  tagline: 'Your Career. Your AI Agent. Your Future.',
+  nav: {
+    aiAssistant: 'AI Assistant',
+    overview: 'Overview',
+    myAgents: 'My Agents',
+    itJobs: 'IT Jobs',
+    govtJobs: 'Govt Jobs',
+    companyRadar: 'Company Radar',
+    savedJobs: 'Saved Jobs',
+    applications: 'Applications',
+    approvals: 'Approval Center',
+    resumeStudio: 'Resume Studio',
+    calendar: 'Career Calendar',
+    skillIntel: 'Skill Intelligence',
+    aiMemory: 'AI Memory',
+    notifications: 'Notifications',
+    settings: 'Settings',
+  },
+  languages: [
+    { code: 'en', label: 'English' },
+    { code: 'gu', label: 'ગુજરાતી (Gujarati)' },
+    { code: 'hi', label: 'हिन्दी (Hindi)' },
+  ],
+};

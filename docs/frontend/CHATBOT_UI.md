@@ -1,0 +1,5 @@
+# Chatbot UI, Generative UI & Agent Visualization (`docs/frontend/`)
+
+- **Chatbot Home (`ChatWorkspacePage.jsx`)**: Default authenticated `/app` & `/app/chat` landing screen featuring dynamic user greeting, real database daily briefing counts, quick-action suggestions, grouped conversation history (`Today`, `Yesterday`, `Previous 7 Days`, `Older`), and bottom-anchored `ChatComposer` with 5 execution modes (`AUTO`, `GENERAL_CHAT`, `JOB_SEARCH`, `LIVE_RESEARCH`, `AGENT_MODE`), resume selector, Enter/Shift+Enter handling, and `AbortController` + `/stop` cancellation.
+- **Generative UI (`RichResponseRenderer.jsx`)**: Allowlists `IT_JOB`, `GOVT_JOB`, `COMPANY`, `APPLICATION_DRAFT`, and `AGENT_CONFIG` cards, wires buttons directly to real Save / Context Panel / Approval Center actions, and validates external URLs via `safeHref`.
+- **Agent Visualization (`AgentExecutionTimeline.jsx`)**: Displays collapsible real backend `progressEvents`, `activatedSkills`, `toolsUsed`, and `verdict` badges (`SUCCESS`, `WAITING_FOR_APPROVAL`, `PARTIAL_SUCCESS`, `FAILED`, etc.) without exposing private reasoning or fabricating steps.

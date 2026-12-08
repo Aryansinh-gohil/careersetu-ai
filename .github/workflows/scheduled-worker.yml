@@ -1,0 +1,20 @@
+name: Scheduled Career Discovery Worker
+
+on:
+  schedule:
+    # Runs daily around 02:35 UTC (~08:05 AM IST). GitHub Actions schedule timing may vary under load.
+    - cron: '35 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  trigger-worker:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.BACKEND_URL != '' && secrets.WORKER_SECRET != '' }}
+    steps:
+      - name: Trigger bounded CareerSetu worker batch
+        run: |
+          curl --fail --show-error --silent \
+            -X POST "${{ secrets.BACKEND_URL }}/api/v1/worker/run" \
+            -H "x-worker-secret: ${{ secrets.WORKER_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -d '{"maxTasks": 15}'

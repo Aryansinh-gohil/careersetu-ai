@@ -1,0 +1,49 @@
+services:
+  mongodb:
+    image: mongo:7
+    container_name: careersetu-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: careersetu-backend
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      MONGODB_URI: mongodb://mongodb:27017/careersetu_ai
+      CLIENT_URL: http://localhost:5173
+      SERVER_URL: http://localhost:5000
+      JWT_ACCESS_SECRET: local-dev-access-secret-replace-in-production-64chars
+      JWT_REFRESH_SECRET: local-dev-refresh-secret-replace-in-production-64chars
+      TOKEN_ENCRYPTION_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      CRON_SECRET: dev-cron-secret
+    depends_on:
+      - mongodb
+    command: npm --workspace=backend run dev
+
+  frontend:
+    image: node:22-alpine
+    container_name: careersetu-frontend
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - '5173:5173'
+    environment:
+      VITE_API_BASE_URL: http://localhost:5000/api/v1
+    depends_on:
+      - backend
+    command: sh -c "npm install --workspaces && npm --workspace=frontend run dev -- --host 0.0.0.0"
+
+volumes:
+  mongo_data:

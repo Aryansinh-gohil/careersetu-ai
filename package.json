@@ -1,0 +1,36 @@
+{
+  "name": "careersetu-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "CareerSetu AI 2.0 — AI-First Career Operating System, Intelligent Job Discovery, Personal AI Agents, Government Recruitment Tracking and Application Automation",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,green \"npm --workspace=backend run dev\" \"npm --workspace=frontend run dev\"",
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=frontend run build",
+    "lint": "npm --workspace=backend run lint && npm --workspace=frontend run lint",
+    "test": "npm --workspace=backend run test && npm --workspace=frontend run test",
+    "test:backend": "npm --workspace=backend run test",
+    "test:frontend": "npm --workspace=frontend run test",
+    "test:unit": "npm --workspace=backend run test:unit && npm --workspace=frontend run test",
+    "test:integration": "npm --workspace=backend run test:integration",
+    "test:security": "npm --workspace=backend run test:security",
+    "test:coverage": "npm --workspace=backend run test:coverage",
+    "test:e2e": "npm --workspace=frontend run test:e2e",
+    "evaluate:ai": "node backend/evaluations/runners/runEvaluations.js",
+    "smoke:test": "node backend/scripts/smokeTest.js",
+    "seed": "npm --workspace=backend run seed",
+    "start": "npm --workspace=backend run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

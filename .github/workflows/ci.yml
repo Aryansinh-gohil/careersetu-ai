@@ -1,0 +1,46 @@
+name: CareerSetu AI CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-test-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: Run backend tests (unit, scraper, integration, security)
+        run: npm --workspace=backend run test
+
+      - name: Run AI deterministic evaluations
+        run: npm run evaluate:ai
+
+      - name: Run frontend unit & component tests
+        run: npm --workspace=frontend run test
+
+      - name: Build frontend production bundle
+        run: npm run build

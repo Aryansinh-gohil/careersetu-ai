@@ -1,0 +1,48 @@
+[
+  {
+    "id": "elig-pursuing-grad",
+    "description": "Pursuing B.E. must NOT satisfy completed Graduate requirement",
+    "govJob": {
+      "educationCriteria": { "minimumQualification": "Graduate", "qualificationTier": 16, "requiresCompletedQualification": true },
+      "ageCriteria": { "minimumAge": 18, "maximumAge": 35, "cutoffDate": "2026-12-31" }
+    },
+    "profile": {
+      "education": { "highestCompletedQualification": "12th HSC", "degree": "B.E.", "completionStatus": "PURSUING" },
+      "governmentEligibility": { "dateOfBirth": "2004-05-01", "category": "GENERAL" }
+    },
+    "expectedStatus": "NOT_ELIGIBLE"
+  },
+  {
+    "id": "elig-missing-dob",
+    "description": "Missing DOB must return INSUFFICIENT_INFORMATION",
+    "govJob": {
+      "educationCriteria": { "minimumQualification": "Graduate", "qualificationTier": 16, "requiresCompletedQualification": true },
+      "ageCriteria": { "minimumAge": 21, "maximumAge": 35, "cutoffDate": "2026-12-31" }
+    },
+    "profile": {
+      "education": { "highestCompletedQualification": "B.E. Computer Engineering", "completionStatus": "COMPLETED" },
+      "governmentEligibility": {}
+    },
+    "expectedStatus": "INSUFFICIENT_INFORMATION"
+  },
+  {
+    "id": "elig-inclusive-age-boundary",
+    "description": "Exact upper age boundary on cutoff date must pass",
+    "govJob": {
+      "educationCriteria": { "minimumQualification": "Graduate", "qualificationTier": 16, "requiresCompletedQualification": true },
+      "ageCriteria": { "minimumAge": 21, "maximumAge": 35, "cutoffDate": "2026-12-31" }
+    },
+    "profile": {
+      "education": { "highestCompletedQualification": "B.E. Computer Engineering", "completionStatus": "COMPLETED" },
+      "governmentEligibility": { "dateOfBirth": "1991-12-31", "category": "GENERAL" }
+    },
+    "expectedStatus": "ELIGIBLE"
+  },
+  {
+    "id": "elig-scanned-pdf",
+    "description": "Scanned PDF flags MANUAL_VERIFICATION_REQUIRED",
+    "govJob": { "manualVerificationRequired": true },
+    "profile": {},
+    "expectedStatus": "MANUAL_VERIFICATION_REQUIRED"
+  }
+]

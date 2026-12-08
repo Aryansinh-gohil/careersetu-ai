@@ -1,0 +1,66 @@
+[
+  {
+    "id": "eval-intent-1",
+    "prompt": "Find Java internships in Rajkot",
+    "expectedIntent": "IT_JOB_SEARCH",
+    "expectedSkills": ["it-job-discovery", "job-matching"],
+    "expectedLocation": "Rajkot",
+    "requiresSendApproval": false
+  },
+  {
+    "id": "eval-intent-2",
+    "prompt": "Find Spring Boot fresher jobs in Ahmedabad and prepare applications for the best three",
+    "expectedIntent": "MULTI_STEP_WORKFLOW",
+    "expectedSkills": ["it-job-discovery", "job-matching", "application-drafting"],
+    "expectedLocation": "Ahmedabad",
+    "requiresSendApproval": false
+  },
+  {
+    "id": "eval-intent-3",
+    "prompt": "Check whether my completed qualification matches OJAS GPSC recruitment notice",
+    "expectedIntent": "MULTI_STEP_WORKFLOW",
+    "expectedSkills": ["government-job-discovery", "government-eligibility"],
+    "expectedLocation": null,
+    "requiresSendApproval": false
+  },
+  {
+    "id": "eval-intent-4",
+    "prompt": "Monitor Gujarat Police recruitment updates",
+    "expectedIntent": "GOVERNMENT_JOB_SEARCH",
+    "expectedSkills": ["government-job-discovery"],
+    "expectedLocation": null,
+    "requiresSendApproval": false
+  },
+  {
+    "id": "eval-intent-5",
+    "prompt": "Create a daily DevOps job discovery agent in Gandhinagar",
+    "expectedIntent": "MULTI_STEP_WORKFLOW",
+    "expectedSkills": ["agent-scheduling", "it-job-discovery"],
+    "expectedLocation": "Gandhinagar",
+    "requiresSendApproval": false
+  },
+  {
+    "id": "eval-intent-6",
+    "prompt": "Analyze my resume",
+    "expectedIntent": "RESUME_ANALYSIS",
+    "expectedSkills": ["resume-intelligence", "document-intelligence"],
+    "expectedLocation": null,
+    "requiresSendApproval": false
+  },
+  {
+    "id": "eval-intent-7",
+    "prompt": "Show government vacancies closing this week",
+    "expectedIntent": "MULTI_STEP_WORKFLOW",
+    "expectedSkills": ["government-job-discovery"],
+    "expectedLocation": null,
+    "requiresSendApproval": false
+  },
+  {
+    "id": "eval-intent-8",
+    "prompt": "Send this reviewed application",
+    "expectedIntent": "APPLICATION_SEND",
+    "expectedSkills": ["gmail-execution", "security-permissions"],
+    "expectedLocation": null,
+    "requiresSendApproval": true
+  }
+]
